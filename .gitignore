@@ -27,6 +27,7 @@ __pycache__/
 # Frontend dependencies and build output
 /web/node_modules/
 /web/dist/
+/web/dist-pages/
 
 # OS metadata
 .DS_Store

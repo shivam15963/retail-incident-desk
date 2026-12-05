@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:pages": "vite build --mode pages --outDir dist-pages",
     "dev": "vite"
   },
   "dependencies": {

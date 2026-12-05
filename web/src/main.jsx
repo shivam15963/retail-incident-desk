@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import PagesDemo from './pages-demo'
 import {
   assigneeName, DEFAULT_DEMO_USERNAME, supportTierLabel, supportTierName, TICKET_ACTION_LABELS, TICKET_STATUS,
 } from './wording'
@@ -593,4 +594,4 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(import.meta.env.MODE === 'pages' ? <PagesDemo /> : <App />)

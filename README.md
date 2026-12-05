@@ -2,6 +2,8 @@
 
 Retail Incident Desk is a local Jira-like tracker for retail IT triage. It records tickets and SLA deadlines, predicts escalation at intake, and retrieves source passages for analyst-reviewed root cause analysis. The tracker and AI run on the same machine.
 
+[Try the interactive browser demo](https://shivam15963.github.io/retail-incident-desk/). It uses three fictional tickets and prepared findings to demonstrate triage, evidence review, and ticket actions. For live risk scoring, new tickets, and the full evidence library, run the Python application below.
+
 ## Repository layout
 
 | Directory | Contents |
@@ -101,5 +103,9 @@ Evidence retrieval combines BM25 with MiniLM vectors over eligible source versio
 - To change the SLA policy for new tickets, set `INCIDENT_SLA_MINUTES` to a JSON object with positive integer allowances for P1 through P4, set `INCIDENT_SLA_VERSION` to the next policy version, and restart. Saved deadlines retain their original policy.
 - If the classifier bundle is missing or mismatched, manual triage remains available and the scoring job eventually becomes unavailable. Copy or train a trusted bundle and retry as admin. Keep the manifest and bundle together.
 - If the dense model is unavailable, the worker falls back to lexical retrieval. The generator runs in a supervised subprocess and defaults to a 45-second deadline, including model startup. Set `INCIDENT_GENERATION_TIMEOUT` to change the deadline in seconds. When it expires, the worker stops that subprocess, shows evidence-only candidates, and processes the next ticket. The next RCA request can start a fresh model process. An approved draft must use authorized evidence and the current ticket revision.
+
+## GitHub Pages
+
+GitHub Actions builds both frontends and publishes the browser demo from `main`. Run `npm run build:pages` from `web/` to generate the same static site in `web/dist-pages/`. The public build contains the demo and its fictional examples. Hosting the full app requires a Python service and persistent storage for SQLite and model assets.
 
 [Project plan](docs/PROJECT_PLAN.md) · [Proposal](docs/PROPOSAL.md) · [Technical design](docs/DESIGN.md) · [Task backlog](docs/TASKS.md)
