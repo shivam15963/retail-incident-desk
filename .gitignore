@@ -1,0 +1,33 @@
+# Local data, evidence, downloaded models, and private reference material
+/runtime/
+/local/
+/10000653*.jpg
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.joblib
+*.safetensors
+*.log
+
+# Local configuration and environments
+.env
+.env.*
+!.env.example
+/.venv/
+/.deps/
+/.qa-deps/
+/.npm-cache/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Frontend dependencies and build output
+/web/node_modules/
+/web/dist/
+
+# OS metadata
+.DS_Store
+Thumbs.db

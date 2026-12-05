@@ -1,0 +1,12 @@
+{
+  "tiers": {
+    "1": "Analyst",
+    "2": "Specialist",
+    "3": "Administrator"
+  },
+  "accounts": {
+    "analyst": { "displayName": "Analyst", "role": "analyst", "tier": 1 },
+    "specialist": { "displayName": "Specialist", "role": "specialist", "tier": 2 },
+    "admin": { "displayName": "Administrator", "role": "admin", "tier": 3 }
+  }
+}
