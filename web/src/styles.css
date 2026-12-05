@@ -69,22 +69,13 @@ blockquote { border-left: 3px solid var(--green); }
 .workflow-step > h3, .review-block h3 { margin: 0; }
 .deadline-line, .risk-summary { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .deadline-countdown { font-variant-numeric: tabular-nums; }
-.demo-workspace { max-width: 1180px; }
-.demo-repo { display: inline-block; color: var(--green); font-weight: 650; padding: .5rem 0; }
-.demo-layout { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 20px; align-items: start; }
-.demo-layout .incident-workflow { margin-top: 0; }
-.demo-notice { margin-bottom: 20px; }
-.demo-queue { display: grid; gap: 8px; }
-.demo-queue button { text-align: left; }
-.demo-queue button small { display: block; font-weight: 400; color: var(--muted); margin-bottom: 4px; }
-.demo-queue button[aria-pressed="true"] { background: #e3f0e6; border-color: var(--green); }
-.demo-queue .demo-reset { margin-top: 6px; justify-self: start; }
-.demo-action { justify-self: start; }
-.demo-case-heading h2 { font-size: 1.45rem; margin: .2rem 0; }
-.demo-case-heading p { margin-bottom: .3rem; }
-@media (max-width: 650px) {
-  .demo-layout { grid-template-columns: 1fr; }
-}
+.demo-progress { max-width: 840px; }
+.demo-steps { margin: 0 0 16px; padding: 0 0 0 24px; }
+.demo-steps li { padding: 10px 4px; }
+.demo-steps li + li { border-top: 1px solid var(--line); }
+.demo-steps li .badge { margin-left: 8px; }
+.demo-steps li p { margin: 3px 0 0; color: var(--muted); }
+.demo-steps li button { margin-top: 6px; }
 .disclosure > summary { color: var(--green); font-weight: 650; cursor: pointer; }
 .disclosure[open] > summary { margin-bottom: 8px; }
 .extra-fields { margin-bottom: 8px; }

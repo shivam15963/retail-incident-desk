@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import PagesDemo from './pages-demo'
+import GuidedDemo from './guided-demo'
 import {
   assigneeName, DEFAULT_DEMO_USERNAME, supportTierLabel, supportTierName, TICKET_ACTION_LABELS, TICKET_STATUS,
 } from './wording'
@@ -153,7 +153,7 @@ function TicketForm({ ticket, session, done, cancel }) {
   </form>
 }
 
-function Queue({ openTicket, create }) {
+function Queue({ openTicket, create, runDemo }) {
   const [filters, setFilters] = useState({ q: '', service: '', status: '', priority: '', band: '', assignee: '', sla: '' })
   const [result, setResult] = useState(null)
   const [users, setUsers] = useState([])
@@ -183,7 +183,10 @@ function Queue({ openTicket, create }) {
   return <>
     <header className="page-heading"><div><h1>Incident queue</h1>
       <p>Open a ticket to see what needs attention and what to do next.</p></div>
-      <button className="primary" onClick={create}>+ New incident</button></header>
+      <div className="actions">
+        <button onClick={runDemo}>Run guided demo</button>
+        <button className="primary" onClick={create}>+ New incident</button>
+      </div></header>
     <section className="panel queue">
       <div className="filters quick-filters">
         <input placeholder="Search incidents…" aria-label="Search incidents" value={filters.q}
@@ -583,7 +586,9 @@ function App() {
         <button onClick={() => signOut().catch(() => window.location.reload())}>Sign out</button></div>
     </aside>
     <main className="workspace">
-      {page === 'queue' && <Queue openTicket={openTicket} create={() => setPage('create')} />}
+      {page === 'queue' && <Queue openTicket={openTicket} create={() => setPage('create')} runDemo={() => setPage('demo')} />}
+      {page === 'demo' && <GuidedDemo api={api} session={session} back={() => setPage('queue')}
+        openTicket={openTicket} showSource={setSource} />}
       {page === 'create' && <><header className="page-heading"><h1>New incident</h1></header>
         <TicketForm session={session} done={ticket => openTicket(ticket.key)} cancel={() => setPage('queue')} /></>}
       {page === 'detail' && <Detail key={incident} incidentKey={incident} session={session}
@@ -594,4 +599,4 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(import.meta.env.MODE === 'pages' ? <PagesDemo /> : <App />)
+createRoot(document.getElementById('root')).render(<App />)

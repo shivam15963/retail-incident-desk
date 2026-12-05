@@ -139,6 +139,17 @@ def main():
                 before = queue_timer.inner_text()
                 page.clock.run_for(2000)
                 assert queue_timer.inner_text() != before, "Queue countdown stalled"
+                page.get_by_role("button", name="Run guided demo").click()
+                expect(page.get_by_role("heading", name="Guided demo")).to_be_visible()
+                expect(page.get_by_role("button", name="Open sample ticket")).to_be_visible(timeout=90000)
+                expect(page.get_by_text("The sample ticket is now with Level 2 support.", exact=True)).to_be_visible()
+                page.get_by_role("button", name="View evidence").click()
+                expect(page.get_by_role("dialog").locator("blockquote")).to_contain_text("checkout connection pool saturation")
+                page.get_by_role("dialog").get_by_role("button", name="Close", exact=True).click()
+                page.get_by_role("button", name="Open sample ticket").click()
+                expect(page.get_by_role("heading", name="[Demo] Checkout gets stuck after clicking Pay")).to_be_visible()
+                page.get_by_text("Activity history", exact=True).click()
+                expect(page.get_by_text("Analyst · L1 → Specialist · L2")).to_be_visible()
                 browser.close()
         finally:
             server.terminate()
